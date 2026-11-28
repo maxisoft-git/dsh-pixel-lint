@@ -111,7 +111,7 @@ pixel_validate { "reference": "design/home.png", "capture": { "url": "http://loc
 
 ## 开发
 
-- `npm test` 运行 `node scripts/smoke.mjs`：真实 Chrome 截图、capture 边界拒绝、确定性相同运行、必须让 `strict` 失败的偏移运行、尺寸不符的拒绝、`fit` 以及工作区存储。
+- `npm test` 运行 `node scripts/smoke.mjs`：真实 Chrome 截图、capture 边界拒绝、确定性相同运行、必须让 `strict` 失败的偏移运行、尺寸不符的拒绝、`fit` 以及工作区存储。在没有 Chrome 或没有校验脚本的机器上，只运行 capture 边界拒绝，其余部分跳过——CI 就是这样运行的。
 - `node scripts/smoke-host.mjs` 与 `node scripts/smoke-target.mjs` 覆盖已挂载的插件——工具、各种拒绝、`/pixels`、路由——以及 `target` 的几何；它们直接运行，不由 `npm test` 调用。
 - `npm run verify` 检查 manifest、patch 文件、三个 locale 文件，以及必需的 README、LICENSE、CHANGELOG、SECURITY 与 SECURITY-AUDIT 文件。
 - 本地链接安装：用 **Plugins → Add plugin** 指向检出目录的绝对路径。没有构建步骤。
