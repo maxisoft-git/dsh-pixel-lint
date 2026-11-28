@@ -5,10 +5,10 @@
  *
  *   node scripts/smoke.mjs
  */
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { access, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { captureShot, imageSize, resolveCaptureTarget, runValidator, validatorHome, validatorScripts } from '../lib/validator.mjs'
+import { captureShot, imageSize, pickChrome, resolveCaptureTarget, runValidator, validatorHome, validatorScripts } from '../lib/validator.mjs'
 import { compactText, failures, readLast, readLastArgs, storeDir, writeLast, writeLastArgs } from '../lib/report.mjs'
 
 let passed = 0
@@ -52,6 +52,18 @@ for (const [label, value] of [
     refused = true
   }
   check(refused, `${label} is refused`)
+}
+
+// The capture and comparison sections need Chrome and the external validator
+// scripts. A machine without them (CI, a fresh checkout) still checks the
+// boundary above — the part this plugin must get right — and says what it skipped.
+const chrome = await pickChrome().then(() => true).catch(() => false)
+const validator = await access(validatorScripts(home).validate).then(() => true).catch(() => false)
+if (!chrome || !validator) {
+  console.log(`skip: Chrome ${chrome ? 'ok' : 'missing'}, validator scripts ${validator ? 'ok' : 'missing'}`)
+  console.log(`passed: ${passed}   failed: ${failed}   (capture and comparison sections skipped)`)
+  await rm(work, { recursive: true, force: true })
+  process.exit(failed > 0 ? 1 : 0)
 }
 
 console.log('== capture')

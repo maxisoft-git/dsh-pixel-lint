@@ -113,7 +113,7 @@ The route answers loopback sockets only, rejects a foreign `Origin`, takes no re
 
 ## Development
 
-- `npm test` runs `node scripts/smoke.mjs`: a real Chrome capture, the capture-boundary refusals, a deterministic identical run, a drifted run that must fail `strict`, the size-mismatch refusal, `fit` and the workspace store.
+- `npm test` runs `node scripts/smoke.mjs`: a real Chrome capture, the capture-boundary refusals, a deterministic identical run, a drifted run that must fail `strict`, the size-mismatch refusal, `fit` and the workspace store. On a machine without Chrome or without the validator scripts it still runs the capture-boundary refusals and skips the rest, which is what CI does.
 - `node scripts/smoke-host.mjs` and `node scripts/smoke-target.mjs` cover the mounted plugin — tool, refusals, `/pixels`, the route — and the `target` geometry; they are run directly, not by `npm test`.
 - `npm run verify` checks the manifest, the patch file, the three locale files and the required README, LICENSE, CHANGELOG, SECURITY and SECURITY-AUDIT files.
 - Local link install: **Plugins → Add plugin** with the absolute path of the checkout. No build step.
