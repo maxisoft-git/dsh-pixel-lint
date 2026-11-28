@@ -1,0 +1,76 @@
+{
+  "name": "dsh-pixel-lint",
+  "version": "0.2.0",
+  "description": "Pixel-diff gate between a design screenshot and the built page: the pixel_validate tool, the /pixels command, and a right-sidebar tab with the last verdict and worst drifts.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "maxisoft-git",
+    "url": "https://github.com/maxisoft-git"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxisoft-git/dsh-pixel-lint.git"
+  },
+  "homepage": "https://github.com/maxisoft-git/dsh-pixel-lint#readme",
+  "bugs": {
+    "url": "https://github.com/maxisoft-git/dsh-pixel-lint/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "pixel",
+    "diff",
+    "design",
+    "screenshot",
+    "visual-regression",
+    "verify"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.2-rc.1"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets",
+    "README*.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "SECURITY-AUDIT.md"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-commands"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node scripts/smoke.mjs",
+    "verify": "node scripts/verify-bundle.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

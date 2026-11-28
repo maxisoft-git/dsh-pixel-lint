@@ -1,0 +1,4 @@
+# Bundle patch layer: one row loads this package as a Host plugin.
+- insert:
+    - id: pixel-lint
+      name: 'dsh-pixel-lint'

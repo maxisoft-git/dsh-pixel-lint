@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Local DSH state and test artifacts
+.dsh/
+coverage/
+*.log
+*.tgz
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

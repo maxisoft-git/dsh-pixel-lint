@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Pixel lint",
+    "description": "A pixel-diff gate for design-versus-implementation screenshots, in the right sidebar and as a tool. Give pixel_validate a reference image and either an existing implementation screenshot or a URL plus viewport — it takes the screenshot with headless Chrome at device pixel ratio 1 — and it returns a numeric verdict against a strictness profile: per-pixel difference, per-section difference, colour ΔE at sample points, and the text and spacing drift you measured yourself. Profiles are strict (0.8 % global, 0.5 % per section, 1 px, ΔE 1.5), portable for different renderers, lenient, and ultra. Results are stored in .dsh/pixel-lint/ of the workspace and shown in the «Пиксели» tab: verdict, worst drift per group, the failing checks, and the report path; /pixels repeats the last run without a model turn, or runs /pixels <ref> <impl> [profile]. Requires ImageMagick and the pixel-validator scripts on this machine (brew install imagemagick); nothing leaves the machine, the panel talks to a local same-origin route."
+  }
+}

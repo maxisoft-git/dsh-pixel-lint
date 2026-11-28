@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "像素校验",
+    "description": "面向“设计稿与实现页面对比”的像素校验门禁，位于右侧边栏并作为工具提供。给 `pixel_validate` 一张参考图，再给一张现成的实现截图，或者一个 URL 加视口——插件会用 headless Chrome 在 device pixel ratio 1 下截图——然后按严格度配置返回数值判定：逐像素差异、分区差异、取样点的颜色 ΔE，以及你自己测量的文字与间距偏移。配置有 strict（全局 0.8 %、分区 0.5 %、1 px、ΔE 1.5）、用于不同渲染器的 portable、lenient 和 ultra。结果保存在工作区的 .dsh/pixel-lint/ 中，并显示在 «Пиксели» 标签页：判定、每组的最大偏移、未通过的检查以及报告路径；`/pixels` 不经过模型回合重复上一次运行，或执行 `/pixels <ref> <impl> [profile]`。需要本机有 ImageMagick 和 pixel-validator 脚本（brew install imagemagick）；不向本机之外发送任何内容，面板与本地同源路由通信。"
+  }
+}
